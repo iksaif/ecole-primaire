@@ -47,9 +47,10 @@ const debutTotal = Date.now()
 const node = (...a) => new Promise((ok, ko) => {
   execFile(process.execPath, a, { cwd: racine, maxBuffer: 1 << 26 }, (e, sortie, erreur) => { if (e) { process.stderr.write(erreur); ko(e) } else ok() })
 })
-// un build vite : promesse (plusieurs en même temps)
+// un build vite : promesse (plusieurs en même temps). --bypass-lock : depuis Vite 8.4, deux builds du même mode refusent de
+// tourner ensemble ; les nôtres écrivent dans des dossiers différents (OUT_*), ils ne se gênent pas
 const construire = (args, env = {}) => new Promise((ok, ko) => {
-  const p = spawn('npx', ['vite', 'build', ...args, '--emptyOutDir', '--logLevel', 'warn'], { cwd: racine, stdio: 'inherit', env: { ...process.env, ...env } })
+  const p = spawn('npx', ['vite', 'build', ...args, '--bypass-lock', '--emptyOutDir', '--logLevel', 'warn'], { cwd: racine, stdio: 'inherit', env: { ...process.env, ...env } })
   p.on('exit', c => (c === 0 ? ok() : ko(new Error(`vite build ${args.join(' ')} : code ${c}`))))
 })
 

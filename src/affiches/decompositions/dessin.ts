@@ -1,7 +1,7 @@
 // Le dessin des décompositions d'un nombre n : en tête le total (n en grand et n ronds), puis une rangée par façon de le faire (« 0 et n » à « n et 0 »
 // en GS, sans les extrêmes en MS). Chaque rangée montre n ronds : les premiers pleins, les autres creux (lisible aussi en noir et blanc), la couleur
-// redoublant la forme ; à gauche les deux chiffres, chacun dans un rond de sa sorte (plein ou creux), pour qu'on ne lise jamais « 33 ». Dix : un petit
-// espace entre les deux mains. Une seule colonne de rangées, ou deux en paysage pour que les ronds restent grands. Pur : lisible par node.
+// redoublant la forme ; à gauche les deux chiffres, chacun dans un rond de sa sorte (plein ou creux), pour qu'on ne lise jamais « 33 ». De 7 à 10 : un
+// petit espace après le cinquième rond (une main, puis le reste). Une seule colonne de rangées, ou deux en paysage pour que les ronds restent grands. Pur : lisible par node.
 import { txt } from '../../impression/affiches/cadre.ts'
 import type { Rendu } from '../types.ts'
 import type { Reglages } from './definition.ts'
@@ -20,13 +20,14 @@ export const dessin: Rendu<Reglages>['dessin'] = (r, { W, H }) => {
   const parColonne = Math.ceil(rangs.length / colonnes)
   const l = W / colonnes
   const h = hRangees / parColonne
-  // la rangée : les chiffres à gauche (deux ronds), puis n ronds sur la largeur qui reste (un espace de plus entre les deux mains de dix)
+  // la rangée : les chiffres à gauche (deux ronds), puis n ronds sur la largeur qui reste (de 7 à 10, un espace de plus après la première main)
   const rondChiffre = Math.min(h * 0.7, l * 0.12)
   const largeurChiffres = r.chiffres ? rondChiffre * 2 + 10 : 0
-  const unites = r.n + (r.n === 10 ? 0.5 : 0)
+  const avecMain = r.n >= 7
+  const unites = r.n + (avecMain ? 0.5 : 0)
   const pas = (l - largeurChiffres - 8) / unites
   const diametre = Math.min(h * 0.62, pas * 0.86)
-  const centreRond = (x0: number, j: number): number => x0 + largeurChiffres + 5 + pas * (j + 0.5 + (r.n === 10 && j >= 5 ? 0.5 : 0))
+  const centreRond = (x0: number, j: number): number => x0 + largeurChiffres + 5 + pas * (j + 0.5 + (avecMain && j >= 5 ? 0.5 : 0))
 
   // un rond : plein (groupe A) ou creux (groupe B), dans la couleur de son groupe
   const rond = (cx: number, cy: number, rayon: number, plein: boolean, couleur: string): string => (plein

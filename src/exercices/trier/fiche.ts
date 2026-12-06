@@ -24,12 +24,17 @@ const CSS = `
       .boite small { display: block; font-size: .8rem; font-weight: 700; }
       .corr { columns: 2; font-size: 1.05rem; line-height: 1.9; }
     `
+/** Un nom de boîte long (« fabriqué par un vivant ») passe sur deux lignes : les boîtes tiennent sur une rangée. Seulement quand il y en a un. */
+const CSS_NOMS_LONGS = `
+      .boite { max-width: 6rem; }`
+const LONGUEUR_NOM_LONG = 12
 
 export function fiche({ questions: x, reglages, T, langue, police, cssPolices, images: preference, pictogrammes }: ParamsFiche<ReglagesDeDefinition<typeof DEFINITION>, TirageFiche, Cle>): string {
   const consigne = consignesDe({ reglages, images: preference, pictogrammes })
   const images = imagesDe({ images: preference })
   const themes = [...new Set(x.questions.map(q => q.theme))]
   const plusieurs = themes.length > 1
+  const nomsLongs = x.questions.some(q => q.boites.some(b => b.label.length > LONGUEUR_NOM_LONG))
   const cases = x.questions.map((q, i) => `<div class="item"><span class="num">${i + 1}</span>${plusieurs ? `<span class="theme">${T(`consigne.${q.theme}` as Cle)}</span>` : ''}
     <div class="image">${images.html(q.item, '3rem', q.mot)}</div>
     <div class="boites">${q.boites.map(b => `<div class="boite">${images.html(b.emoji, '2rem')}<small>${b.label}</small></div>`).join('')}</div>
@@ -38,7 +43,7 @@ export function fiche({ questions: x, reglages, T, langue, police, cssPolices, i
   // la consigne du thème quand il n'y en a qu'un ; sinon la consigne générale, et chaque case dit sa question
   const texte = T(`consigneFiche.${themes.length === 1 ? themes[0] : 'plusieurs'}` as Cle)
   return documentFiche({
-    titre, langue, police, cssPolices, css: CSS, largeur: '700px', marge: '1.2cm',
+    titre, langue, police, cssPolices, css: nomsLongs ? CSS + CSS_NOMS_LONGS : CSS, largeur: '700px', marge: '1.2cm',
     corps: `${ligneNomDate(langue)}
     <p class="consigne">${consigne(['entoure'], texte)}</p>
     <div class="grille">${cases}</div>

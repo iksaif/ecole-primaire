@@ -6,7 +6,7 @@
       @commencer="jeu.demarrer" @regenerer="nouvelle">
       <ChoixReglage :definition="DEFINITION" cle="niveau" v-model="config.niveau" :titre="t('communs.niveau')" :libelle="libelleNiveau" :icone="iconeNiveau" />
       <ChoixReglage :definition="DEFINITION" :niveau="config.niveau" cle="themes" v-model="config.themes" :titre="t('trier.themes')"
-        :libelles="{ groupes: t('trier.groupes'), matieres: t('trier.matieres'), deplacements: t('trier.deplacements'), mange: t('trier.mange') }" />
+        :libelles="{ groupes: t('trier.groupes'), matieres: t('trier.matieres'), deplacements: t('trier.deplacements'), mange: t('trier.mange'), vivant: t('trier.vivant'), dechets: t('trier.dechets') }" />
       <ChoixReglage :definition="DEFINITION" :niveau="config.niveau" cle="nbQ" v-model="config.nbQ" :titre="t('communs.nbQuestions')" />
     </CadreExercice>
 

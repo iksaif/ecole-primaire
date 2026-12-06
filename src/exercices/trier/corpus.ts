@@ -4,7 +4,7 @@ import type { NomEmoji } from '../../images/tables.ts'
 import type { CompetenceId } from '../../noyau/types.ts'
 import { K } from '../../noyau/ids.ts'
 
-export const THEMES = ['groupes', 'matieres', 'deplacements', 'mange'] as const
+export const THEMES = ['groupes', 'matieres', 'deplacements', 'mange', 'vivant', 'dechets'] as const
 export type ThemeId = (typeof THEMES)[number]
 
 /** Une image à ranger : sa boîte, et les boîtes qu'on ne lui propose jamais comme leurre (« l'ours mange aussi du poisson »). */
@@ -16,6 +16,8 @@ export interface Theme {
   /** les boîtes : leur identifiant (le nom est `boite.<id>`) et l'image qui les représente */
   boites: Readonly<Record<string, NomEmoji>>
   entrees: readonly Entree[]
+  /** les boîtes toujours dans l'ordre du corpus (un classement en trois, qu'on lit pareil à chaque image) ; sinon mélangées */
+  ordreFixe?: boolean
 }
 
 const e = (item: NomEmoji, boite: string, pas?: readonly string[]): Entree => ({ item, boite, pas })
@@ -67,6 +69,33 @@ export const CORPUS: Readonly<Record<ThemeId, Theme>> = {
       e('souris', 'fromage', ['graine', 'miel', 'banane']), e('poule', 'graine', ['herbe', 'salade']),
       e('singe', 'banane', ['graine', 'salade']), e('canard', 'graine', ['herbe', 'salade', 'poisson']),
       e('tortue', 'salade', ['herbe', 'carotte', 'banane']), e('lion', 'viande', ['os', 'poisson']),
+    ],
+  },
+  // Vivant, non vivant ou fabriqué par un être vivant (CP : vivant-non-vivant ; le programme cite le nid, la laine, l'œuf : la laine est celle
+  // du mouton, même en pelote). Pas d'autre objet fabriqué par l'homme : l'homme est un être vivant, la question n'aurait plus de réponse sûre
+  // pour un enfant ; ni le soleil ni le feu (ils « bougent »), ni le glaçon (fait au congélateur).
+  vivant: {
+    competence: K.vivantNonVivant,
+    boites: { vivant: 'pousse', nonVivant: 'pierre', fabrique: 'nid' },
+    ordreFixe: true,
+    entrees: [
+      e('arbre', 'vivant'), e('fleur', 'vivant'), e('tournesol', 'vivant'), e('champignon', 'vivant'), e('escargot', 'vivant'),
+      e('coccinelle', 'vivant'), e('abeille', 'vivant'), e('chien', 'vivant'), e('poisson', 'vivant'),
+      e('nuage', 'nonVivant'), e('goutte', 'nonVivant'), e('flocon', 'nonVivant'), e('vague', 'nonVivant'),
+      e('oeuf', 'fabrique'), e('miel', 'fabrique'), e('pelote', 'fabrique'), e('toile', 'fabrique'), e('coquillage', 'fabrique'),
+    ],
+  },
+  // Où va ce déchet (GS-CE2 : proteger-environnement) : trois boîtes qui ne dépendent pas des consignes de la commune (ni couleur de
+  // poubelle, ni bac à verre à part) ; au compost, des légumes et des végétaux (pas de fruit entier : l'enfant y voit un fruit à manger, pas
+  // un reste) ; à la poubelle, des objets qui ne se recyclent nulle part.
+  dechets: {
+    competence: K.protegerEnvironnement,
+    boites: { recyclable: 'recyclage', compost: 'ver', poubelle: 'poubelle' },
+    ordreFixe: true,
+    entrees: [
+      e('conserve', 'recyclable'), e('journal', 'recyclable'), e('boite', 'recyclable'), e('enveloppe', 'recyclable'), e('flacon', 'recyclable'), e('pot', 'recyclable'),
+      e('carotte', 'compost'), e('oignon', 'compost'), e('feuillesMortes', 'compost'), e('herbe', 'compost'),
+      e('brosseADents', 'poubelle'), e('stylo', 'poubelle'), e('feutre', 'poubelle'), e('ballonDeBaudruche', 'poubelle'),
     ],
   },
 }

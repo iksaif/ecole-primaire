@@ -24,11 +24,14 @@ type Cle = CleContenu<typeof CONTENU>
 export const THEMES_PAR_NIVEAU: Readonly<Partial<Record<Classe, readonly ThemeId[]>>> = {
   ps: ['groupes', 'matieres'],
   ms: ['groupes', 'matieres', 'deplacements', 'mange'],
-  gs: ['groupes', 'matieres', 'deplacements', 'mange'],
+  gs: ['groupes', 'matieres', 'deplacements', 'mange', 'dechets'],
+  cp: ['vivant', 'dechets'],
+  ce1: ['dechets'],
+  ce2: ['dechets'],
 }
-/** Nombre de boîtes proposées : deux en PS, trois en MS, quatre en GS (quand le thème en a autant). */
-const NB_BOITES: Readonly<Partial<Record<Classe, number>>> = { ps: 2, ms: 3, gs: 4 }
-const nbBoites = (niveau: Classe): number => NB_BOITES[niveau] ?? 3
+/** Nombre de boîtes proposées : deux en PS, trois en MS, quatre ensuite (quand le thème en a autant). */
+const NB_BOITES: Readonly<Partial<Record<Classe, number>>> = { ps: 2, ms: 3 }
+const nbBoites = (niveau: Classe): number => NB_BOITES[niveau] ?? 4
 
 /** Une boîte proposée : son image et son nom (lu sur le bouton). */
 export interface Boite { id: string, emoji: NomEmoji, label: string }
@@ -53,12 +56,13 @@ export interface Reponse { choix: number }
 const nomMot = (item: NomEmoji, T: Traducteur<Cle>): string => T(`mot.${item}` as Cle)
 const nomBoite = (id: string, T: Traducteur<Cle>): string => T(`boite.${id}` as Cle)
 
-/** Les boîtes d'une question : la bonne et des leurres du même thème (pas ceux que l'entrée écarte), dans le désordre. */
+/** Les boîtes d'une question : la bonne et des leurres du même thème (pas ceux que l'entrée écarte), dans le désordre (ou dans l'ordre du corpus). */
 function boitesDe(theme: ThemeId, entree: Entree, nb: number, rng: Rng, T: Traducteur<Cle>): Boite[] {
-  const { boites } = CORPUS[theme]
+  const { boites, ordreFixe } = CORPUS[theme]
   const leurres = Object.keys(boites).filter(id => id !== entree.boite && !entree.pas?.includes(id))
   // un thème qui a moins de boîtes que la classe n'en permet (déplacements : trois) les propose toutes
-  const ids = rng.melanger([entree.boite, ...rng.melanger(leurres).slice(0, nb - 1)])
+  const choisies = [entree.boite, ...rng.melanger(leurres).slice(0, nb - 1)]
+  const ids = ordreFixe ? Object.keys(boites).filter(id => choisies.includes(id)) : rng.melanger(choisies)
   return ids.map(id => ({ id, emoji: boites[id], label: nomBoite(id, T) }))
 }
 

@@ -66,6 +66,10 @@ export const EMOJIS = {
   // corrections après relecture : exemples des boîtes de « trier », valise, balance
   chapeau: '1F452', chaussure: '1F45F', viande: '1F356', flacon: '1F9F4', seau: '1FAA3', gobelet: '1F964', ancre: '2693', ecrou: '1F529', verreAVin: '1F377',
   pierre: '1FAA8', valise: '1F9F3',
+  // trier : fabriqué par un être vivant
+  toile: '1F578', coquillage: '1F41A',
+  // protéger l'environnement : les gestes pour la planète, trier ses déchets
+  robinet: '1F6B0', poubelle: '1F5D1', recyclage: '267B', ver: '1FAB1',
 } as const
 
 /** Les emojis qui sont une scène en carré plein (la ville au coucher du soleil) : rendus aux coins arrondis, pas comme un objet détouré. */

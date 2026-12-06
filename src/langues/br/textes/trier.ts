@@ -11,5 +11,7 @@ export default {
   matieres: 'Danvezioù (koad, metal, mezher…)', // br: à relire
   deplacements: 'Penaos e vev al loened', // br: à relire
   mange: 'Ar pezh a zebr al loened', // br: à relire
+  vivant: 'Bev, divev, graet gant ur bev', // br: à relire
+  dechets: 'Pelec’h ez a al lastez', // br: à relire
   laBonne: 'Ar voestad vat : {nom}', // br: à relire
 } satisfies Traductions<typeof fr>

@@ -88,6 +88,20 @@
   doubles et moitiés, compléments à 10 / à la dizaine, diagramme en barres / tableau à double entrée, classes de mots ; CM1-CM2 : fractions
   et décimaux, unités de mesure, fonctions (sujet, COD, COI, attribut, compléments), préfixes, suffixes et familles de mots.
 - [ ] Liens vers le programme officiel aussi sur les pages matières et les cartes d'activités.
+- [ ] **Contenus proches de ce qu'on trouve par les moteurs** (demande du 2026-12-06 ; pages d'arrivée depuis un moteur, journal et referers
+  du VPS : écriture lettre par lettre, nombres en lettres, droites et décompositions, compléments, monnaie, et des pages de compétence de
+  Questionner le monde sans aucune fiche). Un par un, dans cet ordre :
+  1. [x] Décompositions de 7, 8 et 9 (GS, au programme jusqu’à 10 ; fait le 2026-12-06 : un petit espace après la première main de 7 à 10).
+  2. Questionner le monde, deux compétences sans rien à imprimer (les matériaux, eux, ont déjà `trier`, thème `matieres`) :
+     - [x] vivant / non vivant / fabriqué par un être vivant (CP, `vivant-non-vivant`) : thème `vivant` de `trier`, ouvert au CP (fait le
+       2026-12-06 ; boîtes dans un ordre fixe) ;
+     - [x] protéger l'environnement (GS-CE2, `proteger-environnement`) : affiche `planete` « les gestes pour la planète » et thème `dechets`
+       de `trier` (recyclable, compost, poubelle : rien qui dépende des consignes d'une commune) ; fait le 2026-12-06.
+  3. [ ] Ajouter / retirer 100 et compléments à la centaine (CE2), suite de « ajouter/retirer 10 » et « compléments à 100 ».
+  4. [ ] Écriture : fiches des sons du CP (ou, on, an, ch…) et lettres qui se confondent (b/d, p/q ; voir **Lettres** plus bas) ; un
+     encadré « objectif / compétence » sur les fiches lettre par lettre (une recherche lue : « … la lettre b dans une fiche de préparation »).
+  5. Pas pour l'instant (2026-12-06) : régions et capitales (CM2, carte sous licence ouverte, 18 régions), frise Capétiens-Valois (CE2),
+     ville et village (CE1).
 
 ## Exercices et programme
 

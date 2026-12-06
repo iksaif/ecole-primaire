@@ -36,9 +36,9 @@ for (const theme of THEMES) {
 }
 verifier(problemes.length === 0, `corpus : images uniques, boîtes connues, assez de leurres (${problemes.join(' ; ') || 'ok'})`)
 
-// le jeu tire autant de questions que demandé quand le corpus le permet (10 en MS-GS pour les quatre thèmes ensemble)
+// le jeu tire autant de questions que demandé quand le corpus le permet (10 dans chaque classe, avec les thèmes de la classe)
 const T = traducteur(CONTENU, 'fr')
-for (const niveau of ['ps', 'ms', 'gs']) {
+for (const niveau of Object.keys(DEFINITION.niveaux)) {
   const reglages = { ...reglagesDuNiveau(DEFINITION, { niveau }), nbQ: 10 }
   const qs = questions({ niveau, reglages, rng: creerRng(5), T })
   const permis = THEMES_PAR_NIVEAU[niveau]

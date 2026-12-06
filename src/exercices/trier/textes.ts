@@ -11,12 +11,16 @@ export const CONTENU = catalogue({
     matieres: 'En quoi est fait cet objet ?',
     deplacements: 'Comment cet animal se déplace-t-il ?',
     mange: 'Que mange cet animal ?',
+    vivant: 'Est-ce vivant, non vivant, ou fabriqué par un être vivant ?',
+    dechets: 'Où va ce déchet ?',
   },
   consigneFiche: {
     groupes: 'Entoure le groupe où va chaque image.',
     matieres: 'Entoure la matière dont est fait chaque objet.',
     deplacements: 'Entoure comment chaque animal se déplace.',
     mange: 'Entoure ce que mange chaque animal.',
+    vivant: 'Pour chaque image, entoure : vivant, non vivant, ou fabriqué par un être vivant.',
+    dechets: 'Entoure où va chaque déchet : il se recycle, il va au compost, ou à la poubelle.',
     plusieurs: 'Entoure la bonne boîte pour chaque image.',
   },
   boite: {
@@ -43,6 +47,12 @@ export const CONTENU = catalogue({
     salade: 'salade',
     viande: 'viande',
     plastique: 'plastique',
+    vivant: 'vivant',
+    nonVivant: 'non vivant',
+    fabrique: 'fabriqué par un vivant',
+    recyclable: 'recyclable',
+    compost: 'compost',
+    poubelle: 'poubelle',
   },
   mot: {
     chien: 'chien',
@@ -93,6 +103,11 @@ export const CONTENU = catalogue({
     poule: 'poule',
     singe: 'singe',
     chaussure: 'chaussure', buche: 'bûche', ancre: 'ancre', ecrou: 'écrou', seau: 'seau', gobelet: 'gobelet', brosseADents: 'brosse à dents', verreAVin: 'verre à pied', canard: 'canard', tortue: 'tortue',
+    arbre: 'arbre', fleur: 'fleur', tournesol: 'tournesol', champignon: 'champignon', escargot: 'escargot', coccinelle: 'coccinelle',
+    nuage: 'nuage', goutte: 'goutte d’eau', flocon: 'flocon de neige', glacon: 'glaçon', vague: 'vague',
+    oeuf: 'œuf', miel: 'miel', pelote: 'laine', toile: 'toile d’araignée', coquillage: 'coquillage',
+    carotte: 'carotte', herbe: 'herbe coupée', boite: 'carton', flacon: 'flacon en plastique', feuillesMortes: 'feuilles mortes', oignon: 'oignon', stylo: 'stylo', feutre: 'feutre',
+    ballonDeBaudruche: 'ballon de baudruche',
   },
 }, {
   br: {
@@ -102,12 +117,16 @@ export const CONTENU = catalogue({
       matieres: 'Eus petra eo great an traoù-mañ ?', // br: à relire
       deplacements: 'Penaos e vev an aneval-mañ ?', // br: à relire
       mange: 'Petra a zebr an aneval-mañ ?', // br: à relire
+      vivant: 'Bev eo, divev, pe graet gant ur bev ?', // br: à relire
+      dechets: 'Pelec’h ez a al lastez-mañ ?', // br: à relire
     },
     consigneFiche: {
       groupes: "Kelc'h ar strollad a zere evit pep skeudenn.", // br: à relire
       matieres: "Kelc'h an danvez great pep tra ganti.", // br: à relire
       deplacements: "Kelc'h penaos e vev pep aneval.", // br: à relire
       mange: "Kelc'h ar pezh a zebr pep aneval.", // br: à relire
+      vivant: "Evit pep skeudenn, kelc'h : bev, divev, pe graet gant ur bev.", // br: à relire
+      dechets: "Kelc'h pelec'h e ya pep lastez : adaozet e vez, d'ar c'hompost, pe d'ar pod-lastez.", // br: à relire
       plusieurs: "Kelc'h ar voestad vat evit pep skeudenn.", // br: à relire
     },
     boite: {
@@ -132,6 +151,8 @@ export const CONTENU = catalogue({
       fromage: 'fourmaj', // br: à relire
       miel: 'mel', // br: à relire
       salade: 'saladenn', viande: 'kig', plastique: 'plastik', // br: à relire
+      vivant: 'bev', nonVivant: 'divev', fabrique: 'graet gant ur bev', // br: à relire
+      recyclable: 'adaozadus', compost: 'kompost', poubelle: 'pod-lastez', // br: à relire
     },
     mot: {
       chien: 'ki', // br: à relire
@@ -187,6 +208,11 @@ export const CONTENU = catalogue({
       poule: 'yar', // br: à relire
       singe: 'marmouz', // br: à relire
       chaussure: 'botez', buche: 'bouchenn', ancre: 'eorioù', ecrou: 'skoulm-vis', seau: 'sal', gobelet: 'gwerenn', brosseADents: 'broust-dent', verreAVin: 'gwerenn-win', canard: 'houad', tortue: 'melc’hwedenn-vor', // br: à relire
+      arbre: 'gwezenn', fleur: 'bleunienn', tournesol: 'bleunienn-heol', champignon: 'kabell-touseg', escargot: 'melc’hwedenn', coccinelle: 'bioc’h-Doue', // br: à relire
+      nuage: 'koumoulenn', goutte: 'banne dour', flocon: 'pluenn-erc’h', glacon: 'skornenn', vague: 'gwagenn', // br: à relire
+      oeuf: 'vi', miel: 'mel', pelote: 'gloan', toile: 'gwiad-kevnid', coquillage: 'kregenn-vor', // br: à relire
+      carotte: 'karotenn', herbe: 'geot troc’het', boite: 'kartoñs', flacon: 'boutailh plastik', feuillesMortes: 'delioù sec’h', oignon: 'ognon', stylo: 'kreion-houarn', feutre: 'kreion-feltr', // br: à relire
+      ballonDeBaudruche: 'balon-c’hwezh', // br: à relire
     },
   },
 })

@@ -9,5 +9,7 @@ export default {
   matieres: 'Des matières (bois, métal, tissu…)',
   deplacements: 'Comment les animaux se déplacent',
   mange: 'Ce que mangent les animaux',
+  vivant: 'Vivant, non vivant, fabriqué par un vivant',
+  dechets: 'Où vont les déchets',
   laBonne: 'La bonne boîte : {nom}',
 } as const

@@ -1,7 +1,8 @@
 // Écriture — les fiches toutes prêtes publiées (pages /telechargements/<slug>/), reprises telles quelles de l'ancien catalogue : leurs
 // slugs, leurs classes, leurs réglages et leurs textes (titre, nom court, description) ne changent pas. definition.ts en fait les
 // `fiches` de l'exercice ; textes.ts en tire les textes `fiche.<id>.*`.
-//   - en français : une fiche par lettre, l'alphabet dans chaque écriture, les chiffres, les jours, les mois, les nombres ;
+//   - en français : une fiche par lettre, l'alphabet dans chaque écriture, les chiffres, les jours, les mois, les nombres, les sons du CP,
+//     les lettres qui se confondent (b/d, p/q) ;
 //   - pour chaque langue régionale (son `fichesEcriture`, src/langues/<langue>/donnees.ts) : l'alphabet, des listes de mots, une fiche par
 //     lettre. Ces fiches n'existent que dans cette langue (`langues: [code]`).
 import { LANGUES, REGIONALES, donneesRegionales } from '../../langues/registre.ts'
@@ -90,6 +91,45 @@ const listes: FichePubliee[] = [
   },
 ]
 
+// Les sons du CP (ajoutés le 2026-12-11) : « écrire en cursive les graphèmes étudiés selon la progression en décodage, puis les enchaîner
+// dans des syllabes et des mots » (bo41 p. 81). Le graphème puis quatre mots, une ligne d'écriture sur deux (les jambages ne touchent pas
+// la ligne suivante) : une ligne à repasser, une à écrire seul, le tout sur une page.
+const SONS: readonly { id: string, graphemes: string, elements: readonly string[] }[] = [
+  { id: 'ou', graphemes: 'ou', elements: ['ou', 'poule', 'roue', 'route', 'moule'] },
+  { id: 'on', graphemes: 'on', elements: ['on', 'melon', 'salon', 'savon', 'ballon'] },
+  { id: 'an', graphemes: 'an', elements: ['an', 'maman', 'banane', 'ruban', 'pantalon'] },
+  { id: 'en', graphemes: 'en', elements: ['en', 'dent', 'vent', 'tente', 'menton'] },
+  { id: 'in', graphemes: 'in', elements: ['in', 'lapin', 'sapin', 'matin', 'moulin'] },
+  { id: 'oi', graphemes: 'oi', elements: ['oi', 'roi', 'poire', 'étoile', 'voiture'] },
+  { id: 'ch', graphemes: 'ch', elements: ['ch', 'chat', 'niche', 'vache', 'chemise'] },
+  { id: 'eu', graphemes: 'eu', elements: ['eu', 'feu', 'bleu', 'jeudi', 'cheveu'] },
+  { id: 'au-eau', graphemes: 'au, eau', elements: ['au', 'eau', 'auto', 'bateau', 'chapeau'] },
+  { id: 'ai', graphemes: 'ai', elements: ['ai', 'lait', 'balai', 'maison', 'semaine'] },
+]
+
+const sons: FichePubliee[] = SONS.map(son => ({
+  id: `son-${son.id}`, slug: `fiche-ecriture-son-${son.id}`, classes: ['cp'], langue: 'fr',
+  reglages: { ...BASE, contenu: 'mots', styles: ['attache-min'], sauter: true, repasser: 1, mots: son.elements.join('\n'), titre: `Le son ${son.graphemes}` },
+  titre: `Fiche d'écriture : le son « ${son.graphemes} » en attaché (CP)`,
+  court: `Son ${son.graphemes}`,
+  description: `Écrire le son « ${son.graphemes} » en écriture attachée : le graphème puis des mots (${son.elements.slice(-4).join(', ')}) à repasser puis à recopier sur lignes Seyès. Fiche CP gratuite à imprimer.`,
+}))
+
+// Les lettres qui se confondent (b/d, p/q) : en script, la même forme retournée ; en attaché, deux tracés différents, qui aident à les
+// distinguer. Chaque lettre, deux syllabes côte à côte, puis deux mots ; une ligne sur deux, sur deux pages.
+const CONFUSIONS: readonly { paire: readonly [string, string], elements: readonly string[] }[] = [
+  { paire: ['b', 'd'], elements: ['b', 'd', 'ba da', 'bébé', 'bidon'] },
+  { paire: ['p', 'q'], elements: ['p', 'q', 'pa qua', 'papa', 'paquet'] },
+]
+
+const confusions: FichePubliee[] = CONFUSIONS.map(({ paire: [a, b], elements }) => ({
+  id: `lettres-${a}-${b}`, slug: `fiche-ecriture-lettres-${a}-${b}`, classes: GS_CE1, langue: 'fr',
+  reglages: { ...BASE, contenu: 'mots', styles: ['script-min', 'attache-min'], sauter: true, repasser: 1, mots: elements.join('\n'), titre: `Les lettres ${a} et ${b}` },
+  titre: `Fiche d'écriture : ne plus confondre ${a} et ${b} (script et attaché)`,
+  court: `Lettres ${a} et ${b}`,
+  description: `Les lettres ${a} et ${b}, qui se confondent en script, à repasser puis à recopier en script et en attaché, seules, dans des syllabes et des mots (${elements.slice(-2).join(', ')}). Lignes Seyès, GS, CP, CE1.`,
+}))
+
 // ── Langues régionales ──
 
 /** Les fiches d'une langue régionale, d'après ses données (alphabet, listes de mots, `fichesEcriture`). */
@@ -137,4 +177,4 @@ function fichesRegionales(code: (typeof REGIONALES)[number]): FichePubliee[] {
   return [alphabet, ...parListe, ...parLettre]
 }
 
-export const FICHES_PUBLIEES: readonly FichePubliee[] = [...lettres, ...alphabets, ...listes, ...REGIONALES.flatMap(fichesRegionales)]
+export const FICHES_PUBLIEES: readonly FichePubliee[] = [...lettres, ...alphabets, ...listes, ...sons, ...confusions, ...REGIONALES.flatMap(fichesRegionales)]

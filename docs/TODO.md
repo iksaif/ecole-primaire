@@ -101,8 +101,13 @@
      opérations « ± centaines » (CE1+, c2maths p. 15) et « vers la centaine » (CE2+) du calcul mental, fiches `fiche-ajouter-retirer-100`
      (CE1) et `fiche-complements-centaine-superieure` (CE2). Au passage : les calculs longs ne passent plus à la ligne sur deux colonnes,
      et le corrigé des doubles et moitiés (CE1 et plus, breton) ne se chevauche plus.
-  4. [ ] Écriture : fiches des sons du CP (ou, on, an, ch…) et lettres qui se confondent (b/d, p/q ; voir **Lettres** plus bas) ; un
-     encadré « objectif / compétence » sur les fiches lettre par lettre (une recherche lue : « … la lettre b dans une fiche de préparation »).
+  4. Écriture :
+     - [x] fiches des sons du CP (`fiche-ecriture-son-ou`, `-on`, `-an`, `-en`, `-in`, `-oi`, `-ch`, `-eu`, `-au-eau`, `-ai` : le graphème
+       puis quatre mots en attaché, une page) et des lettres qui se confondent (`fiche-ecriture-lettres-b-d`, `-p-q` : script et attaché,
+       deux pages) ; fait le 2026-12-11 (la fiche de l'exercice `lettres`, elle, reste à refaire : **Lettres** plus bas) ;
+     - [ ] encadré « objectif / compétence » sur les fiches lettre par lettre (une recherche lue : « … la lettre b dans une fiche de
+       préparation ») : en attente (2026-12-11). La page de chaque fiche montre déjà ses compétences et le texte officiel ; l'écrire sur la
+       feuille changerait les 26 fiches publiées. À décider.
   5. Pas pour l'instant (2026-12-06) : régions et capitales (CM2, carte sous licence ouverte, 18 régions), frise Capétiens-Valois (CE2),
      ville et village (CE1).
 

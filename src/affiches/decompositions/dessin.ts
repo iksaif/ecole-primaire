@@ -9,7 +9,7 @@ import type { Reglages } from './definition.ts'
 const COULEUR_A = '#d9480f'
 const COULEUR_B = '#1d4e9e'
 
-export const dessin: Rendu<Reglages>['dessin'] = (r, { W, H }) => {
+export const dessin: Rendu<Reglages>['dessin'] = (r, { W, H }, _T, ctx) => {
   // les façons de faire n : « 0 et n » à « n et 0 » ; sans le zéro : de 1 à n − 1
   const rangs = r.zero ? Array.from({ length: r.n + 1 }, (_, k) => k) : Array.from({ length: r.n - 1 }, (_, k) => k + 1)
   // le total en tête, au-dessus des rangées
@@ -29,6 +29,16 @@ export const dessin: Rendu<Reglages>['dessin'] = (r, { W, H }) => {
   const diametre = Math.min(h * 0.62, pas * 0.86)
   const centreRond = (x0: number, j: number): number => x0 + largeurChiffres + 5 + pas * (j + 0.5 + (avecMain && j >= 5 ? 0.5 : 0))
 
+  // un nombre dans le rond de son groupe, centré sur la hauteur de ses chiffres (celle des majuscules) et non sur la ligne de texte, qui
+  // le placerait trop bas : chiffres hauts d'environ la moitié du rond, assez étroits pour garder une marge (10 : deux chiffres)
+  const nomPolice = ctx.nomPolice()
+  const hauteurChiffre = ctx.mesure.metriques(nomPolice).majuscule
+  const chiffreDansRond = (cx: number, cy: number, n: number, couleur: string): string => {
+    const largeur = ctx.mesure.largeur(String(n), nomPolice, true)
+    const taille = Math.min(rondChiffre * 0.55 / hauteurChiffre, rondChiffre * 0.75 / largeur)
+    return txt(cx, cy + taille * hauteurChiffre / 2, n, taille, { gras: true, couleur, base: 'alphabetic' })
+  }
+
   // un rond : plein (groupe A) ou creux (groupe B), dans la couleur de son groupe
   const rond = (cx: number, cy: number, rayon: number, plein: boolean, couleur: string): string => (plein
     ? `<circle cx="${cx}" cy="${cy}" r="${rayon}" fill="${couleur}"/>`
@@ -39,11 +49,9 @@ export const dessin: Rendu<Reglages>['dessin'] = (r, { W, H }) => {
     const x0 = colonne * l, yc = hTete + ligne * h + h / 2
     let s = `<rect x="${x0 + 1}" y="${hTete + ligne * h + 1}" width="${l - 2}" height="${h - 2}" rx="3" fill="${ligne % 2 ? '#fff' : '#f6f8fb'}" stroke="#d5dbe5" stroke-width="0.4"/>`
     if (r.chiffres) {
-      // deux chiffres (10) : plus petits, pour tenir dans le rond
-      const tailleDe = (n: number): number => rondChiffre * (n >= 10 ? 0.62 : 0.95)
       const cA = x0 + 5 + rondChiffre / 2, cB = cA + rondChiffre + 4
-      s += rond(cA, yc, rondChiffre / 2, true, COULEUR_A) + txt(cA, yc, k, tailleDe(k), { gras: true, couleur: '#fff' })
-      s += rond(cB, yc, rondChiffre / 2, false, COULEUR_B) + txt(cB, yc, r.n - k, tailleDe(r.n - k), { gras: true, couleur: COULEUR_B })
+      s += rond(cA, yc, rondChiffre / 2, true, COULEUR_A) + chiffreDansRond(cA, yc, k, '#fff')
+      s += rond(cB, yc, rondChiffre / 2, false, COULEUR_B) + chiffreDansRond(cB, yc, r.n - k, COULEUR_B)
     }
     for (let j = 0; j < r.n; j++) s += rond(centreRond(x0, j), yc, diametre / 2, j < k, j < k ? COULEUR_A : COULEUR_B)
     return s

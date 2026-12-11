@@ -17,6 +17,8 @@ export const CONTENU = catalogue({
   op_complements100: 'Compléments à 100',
   op_versDizaine: 'Vers la dizaine (37 + ? = 40)',
   op_dizaines: '± dizaines (45 + 30)',
+  op_centaines: '± centaines (354 + 500)',
+  op_versCentaine: 'Vers la centaine (370 + ? = 400)',
   op_passage: 'Passage de dizaine (47 + 6)',
   op_doubles: 'Doubles',
   op_moities: 'Moitiés',
@@ -126,10 +128,20 @@ export const CONTENU = catalogue({
       titre: 'Fiche de calcul : compléter à la dizaine supérieure',
       description: 'Atteindre la dizaine supérieure (37 + … = 40) : la stratégie clé pour calculer avec passage de dizaine. Fiche à imprimer avec corrigé, CE1.',
     },
+    'complements-centaine': {
+      court: 'Compléments à la centaine',
+      titre: 'Fiche de calcul : compléter à la centaine supérieure',
+      description: 'Atteindre la centaine supérieure (370 + … = 400, puis 374 + … = 400) : le complément à la dizaine, sur les nombres jusqu’à 1 000. Fiche de calcul mental CE2 avec corrigé.',
+    },
     'ajouter-retirer-10': {
       court: '+ 10 / − 10',
       titre: 'Fiche de calcul : ajouter 10 et retirer 10',
       description: "Ajouter ou retirer 10 à un nombre jusqu'à 100 : fiche de calcul mental CP et CE1 pour comprendre les dizaines, avec corrigé.",
+    },
+    'ajouter-retirer-100': {
+      court: '+ 100 / − 100',
+      titre: 'Fiche de calcul : ajouter et retirer 100, 200, 300…',
+      description: 'Ajouter ou retirer des centaines entières à un nombre à trois chiffres (354 + 500, 765 − 200), sans dépasser 999 : fiche de calcul mental CE1 et CE2, avec corrigé.',
     },
     'ajouter-retirer-9-11': {
       court: '+ 9 / − 9 / + 11 / − 11',
@@ -163,6 +175,8 @@ export const CONTENU = catalogue({
     op_complements100: 'Klokadurioù da 100',
     op_versDizaine: 'Betek an degad (37 + ? = 40)',
     op_dizaines: '± degadoù (45 + 30)',
+    op_centaines: '± kantadoù (354 + 500)', // br: à relire
+    op_versCentaine: 'Betek ar c’hantad (370 + ? = 400)', // br: à relire
     op_passage: 'Tremen an degad (47 + 6)', // br: à relire
     op_doubles: 'Doubloù',
     op_moities: 'Hanterioù',
@@ -272,10 +286,20 @@ export const CONTENU = catalogue({
         titre: "Fichenn jediñ : klokaat betek an dekad war-lerc'h", // br: à relire
         description: 'Klokaat betek an dekad — fiche compléments à la dizaine supérieure en breton (37 + … = 40), gant ar reizhadenn. CP, CE1.', // br: à relire
       },
+      'complements-centaine': {
+        court: 'Klokaat betek ar c’hantad', // br: à relire
+        titre: 'Fichenn jediñ : klokaat betek ar c’hantad war-lerc’h', // br: à relire
+        description: 'Klokaat betek ar c’hantad — fiche compléments à la centaine supérieure en breton (370 + … = 400), gant ar reizhadenn. CE2.', // br: à relire
+      },
       'ajouter-retirer-10': {
         court: '+ 10 / − 10', // br: à relire
         titre: 'Fichenn jediñ : ouzhpennañ 10 ha lemel 10', // br: à relire
         description: 'Ouzhpennañ ha lemel 10 — fiche ajouter et retirer 10 en breton, niveroù betek 100, gant ar reizhadenn. CP, CE1.', // br: à relire
+      },
+      'ajouter-retirer-100': {
+        court: '+ 100 / − 100', // br: à relire
+        titre: 'Fichenn jediñ : ouzhpennañ ha lemel 100, 200, 300…', // br: à relire
+        description: 'Ouzhpennañ ha lemel kantadoù — fiche ajouter et retirer 100 en breton (354 + 500, 765 − 200), gant ar reizhadenn. CE1, CE2.', // br: à relire
       },
       'ajouter-retirer-9-11': {
         court: '+ 9 / − 9 / + 11 / − 11', // br: à relire

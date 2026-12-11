@@ -23,6 +23,25 @@ const CSS = `
       .corrige ol { columns: 3; }
     `
 
+// Les calculs longs, ajoutés au CSS seulement quand il le faut (les autres fiches publiées ne changent pas) :
+// - sur deux colonnes, « 957 + ___ = 1000 » ou « Moitié de 1000 = » passerait à la ligne : il reste sur une ligne ;
+// - dans le corrigé sur trois colonnes, « Moitié de 1000 = 500 » mordrait sur la colonne voisine : deux colonnes.
+const LONGUEUR_CALCUL_LONG = 14
+const LONGUEUR_CORRIGE_LONG = 18
+const CSS_CALCULS_LONGS = '.deux-colonnes .calc { white-space: nowrap; } .deux-colonnes .ligne { min-width: 0; }'
+const CSS_CORRIGE_LONG = '.corrige ol { columns: 2; }'
+
+/** Une ligne du corrigé : le calcul avec sa réponse à la place du « ? ». */
+const ligneCorrigee = (q: Question, gras: boolean): string => q.texte.replace('?', gras ? `<b>${q.attendu}</b>` : String(q.attendu))
+
+/** Le CSS de la fiche : le commun, plus ce qu'il faut pour les calculs longs. */
+function cssDe(questions: Question[], deuxColonnes: boolean): string {
+  let css = CSS
+  if (deuxColonnes && questions.some(q => q.texte.length >= LONGUEUR_CALCUL_LONG)) css += CSS_CALCULS_LONGS
+  if (questions.some(q => ligneCorrigee(q, false).length >= LONGUEUR_CORRIGE_LONG)) css += CSS_CORRIGE_LONG
+  return css
+}
+
 export function fiche({ questions, reglages, T, langue, police, cssPolices }: ParamsFiche<ReglagesDeDefinition<typeof DEFINITION>, Question[], Cle>): string {
   const niveau = reglages.niveau.toUpperCase()
   const ops = reglages.ops.map(o => libelleOp(o, reglages.niveau, T)).join(', ')
@@ -33,11 +52,12 @@ export function fiche({ questions, reglages, T, langue, police, cssPolices }: Pa
         <span class="calc">${q.trou ? q.texte.replace('?', '___') : q.texte.replace(' = ?', ' =')}</span>
         <span class="ligne" style="${q.trou ? 'border-bottom: none;' : ''}"></span>
       </div>`).join('')
+  const deuxColonnes = questions.length > 20
   return documentFiche({
-    titre: `${T('titre')} — ${niveau}`, langue, police, cssPolices, css: CSS, largeur: '680px',
+    titre: `${T('titre')} — ${niveau}`, langue, police, cssPolices, css: cssDe(questions, deuxColonnes), largeur: '680px',
     corps: `<p class="infos">${T('pOperations', { ops })} &nbsp;|&nbsp; ${T('pNbQuestions', { n: questions.length })}</p>
     ${ligneNomDate(langue)}
-    <div class="${questions.length > 20 ? 'deux-colonnes' : ''}">${lignes}</div>
-    <section class="corrige"><h2>${T('corrige')}</h2><ol>${questions.map(q => `<li>${q.texte.replace('?', `<b>${q.attendu}</b>`)}</li>`).join('')}</ol></section>`,
+    <div class="${deuxColonnes ? 'deux-colonnes' : ''}">${lignes}</div>
+    <section class="corrige"><h2>${T('corrige')}</h2><ol>${questions.map(q => `<li>${ligneCorrigee(q, true)}</li>`).join('')}</ol></section>`,
   })
 }

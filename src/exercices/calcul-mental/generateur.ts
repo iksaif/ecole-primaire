@@ -10,7 +10,7 @@ import { contraintesDe } from '../../data/programme.ts'
 import { tirerUniques } from '../../noyau/uniques.ts'
 import type { CleContenu } from '../../langues/catalogue.ts'
 import DEFINITION, {
-  COMPLEMENTS_10, COMPLEMENTS_100, DIZAINES, DOUBLES, FOIS, FOIS_10_100, MOINS, MOITIES, NEUF_ONZE, PASSAGE, PLUS, VERS_DIZAINE,
+  CENTAINES, COMPLEMENTS_10, COMPLEMENTS_100, DIZAINES, DOUBLES, FOIS, FOIS_10_100, MOINS, MOITIES, NEUF_ONZE, PASSAGE, PLUS, VERS_CENTAINE, VERS_DIZAINE,
 } from './definition.ts'
 import type { CONTENU } from './textes.ts'
 
@@ -90,6 +90,8 @@ const LIBELLES_OPS = {
   [COMPLEMENTS_100]: 'op_complements100',
   [VERS_DIZAINE]: 'op_versDizaine',
   [DIZAINES]: 'op_dizaines',
+  [CENTAINES]: 'op_centaines',
+  [VERS_CENTAINE]: 'op_versCentaine',
   [PASSAGE]: 'op_passage',
   [DOUBLES]: 'op_doubles',
   [MOITIES]: 'op_moities',
@@ -112,6 +114,40 @@ function complement(rng: Rng, total: number, a: number): Calcul {
     : { texte: `? + ${b} = ${total}`, attendu: a, trou: true }
 }
 const resultat = (texte: string, attendu: number): Calcul => ({ texte, attendu, trou: false })
+
+// Les calculs sur les centaines restent sous 1 000 (le champ du CE1 ; au CE2, les mêmes procédures sur les nombres qu'on lit déjà bien)
+const MAX_CENTAINES = 1000
+
+/** Un nombre à trois chiffres qui n'est pas une centaine entière (354, 370…), entre `min` et `max`. */
+function nombreNonRond(rng: Rng, min: number, max: number): number {
+  let a: number
+  do { a = rng.entier(min, max) } while (a % 100 === 0)
+  return a
+}
+
+/** 354 + 500 ou 765 − 200 : on ajoute ou on retire des centaines entières, sans dépasser 999 ni descendre sous 100. */
+function centaines(rng: Rng): Calcul {
+  if (rng.vrai(0.5)) {
+    const a = nombreNonRond(rng, 101, 899)
+    const c = rng.entier(1, Math.floor((MAX_CENTAINES - 1 - a) / 100)) * 100
+    return resultat(`${a} + ${c} = ?`, a + c)
+  }
+  const a = nombreNonRond(rng, 201, 999)
+  const c = rng.entier(1, Math.floor(a / 100) - 1) * 100
+  return resultat(`${a} − ${c} = ?`, a - c)
+}
+
+/** 370 + ? = 400 (une fois sur deux, un nombre de dizaines entières), ou 374 + ? = 400. */
+function versCentaine(rng: Rng): Calcul {
+  let a: number
+  if (rng.vrai(0.5)) {
+    do { a = rng.entier(11, 99) * 10 } while (a % 100 === 0)
+  } else {
+    a = nombreNonRond(rng, 101, 999)
+  }
+  const cible = Math.ceil(a / 100) * 100
+  return { texte: `${a} + ? = ${cible}`, attendu: cible - a, trou: true }
+}
 
 // Les réglages dont dépend le calcul d'une opération : les tables de × et ÷ (les plans de CE1 et CE2 n'ont pas de tables en dur)
 function tablesDe(reglages: Config, plan: Plan): readonly number[] {
@@ -149,6 +185,9 @@ function calculer(plan: Plan, tables: readonly number[], op: Op, rng: Rng, T: Tr
     d = rng.entier(1, Math.min(9, Math.floor((a - 1) / 10))) * 10
     return resultat(`${a} − ${d} = ?`, a - d)
   }
+
+  if (op === CENTAINES) return centaines(rng)
+  if (op === VERS_CENTAINE) return versCentaine(rng)
 
   if (op === NEUF_ONZE) {
     const n = rng.vrai(0.5) ? 9 : 11

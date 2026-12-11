@@ -97,7 +97,10 @@
        2026-12-06 ; boîtes dans un ordre fixe) ;
      - [x] protéger l'environnement (GS-CE2, `proteger-environnement`) : affiche `planete` « les gestes pour la planète » et thème `dechets`
        de `trier` (recyclable, compost, poubelle : rien qui dépende des consignes d'une commune) ; fait le 2026-12-06.
-  3. [ ] Ajouter / retirer 100 et compléments à la centaine (CE2), suite de « ajouter/retirer 10 » et « compléments à 100 ».
+  3. [x] Ajouter / retirer 100 et compléments à la centaine, suite de « ajouter/retirer 10 » et « compléments à 100 » (fait le 2026-12-06) :
+     opérations « ± centaines » (CE1+, c2maths p. 15) et « vers la centaine » (CE2+) du calcul mental, fiches `fiche-ajouter-retirer-100`
+     (CE1) et `fiche-complements-centaine-superieure` (CE2). Au passage : les calculs longs ne passent plus à la ligne sur deux colonnes,
+     et le corrigé des doubles et moitiés (CE1 et plus, breton) ne se chevauche plus.
   4. [ ] Écriture : fiches des sons du CP (ou, on, an, ch…) et lettres qui se confondent (b/d, p/q ; voir **Lettres** plus bas) ; un
      encadré « objectif / compétence » sur les fiches lettre par lettre (une recherche lue : « … la lettre b dans une fiche de préparation »).
   5. Pas pour l'instant (2026-12-06) : régions et capitales (CM2, carte sous licence ouverte, 18 régions), frise Capétiens-Valois (CE2),

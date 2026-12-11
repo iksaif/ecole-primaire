@@ -3,7 +3,9 @@
 //   CP  : + et − ≤ 20, compléments à 10, doubles et moitiés ; stratégies sur les nombres jusqu'à 100 (± dizaines, ± 9,
 //         passage de dizaine, complément à la dizaine) ;
 //   CE1 : nombres ≤ 1 000, tables de 2, 3, 4, 5 et 10 (pas de division), × 10 (× 100 : CE2), doubles et moitiés ;
-//   CE2 : ≤ 10 000, tables de 2 à 9, division « combien de fois », × 10 et × 100 ;
+//         ± centaines (354 + 500, 765 − 200 : c2maths p. 15) ;
+//   CE2 : ≤ 10 000, tables de 2 à 9, division « combien de fois », × 10 et × 100 ; les procédures du CP et du CE1 sur le champ
+//         numérique du CE2 (p. 22) : le complément à la dizaine supérieure s'étend à la centaine supérieure (370 + ? = 400) ;
 //   CM1, CM2 : entiers (pas de contrainte chiffrée au cycle 3), tables jusqu'à 12 puis 25.
 // Les identifiants d'opérations (« + », « Compléments à 10 »…) sont aussi les valeurs des réglages mémorisés des visiteurs :
 // ils ne changent pas (les libellés affichés sont dans textes.ts).
@@ -19,16 +21,19 @@ export const COMPLEMENTS_10 = 'Compléments à 10'
 export const COMPLEMENTS_100 = 'Compléments à 100'
 export const VERS_DIZAINE = 'Vers la dizaine (37 + ? = 40)'
 export const DIZAINES = '± dizaines (45 + 30)'
+export const CENTAINES = '± centaines (354 + 500)'
+export const VERS_CENTAINE = 'Vers la centaine (370 + ? = 400)'
 export const NEUF_ONZE = '± 9 / ± 11'
 export const PASSAGE = 'Passage de dizaine (47 + 6)'
 export const DOUBLES = 'Doubles'
 export const MOITIES = 'Moitiés'
 export const FOIS_10_100 = '× 10 / × 100'
 
-// Par niveau, dans l'ordre d'affichage (au CE1, « × 10 / × 100 » ne propose que × 10 : × 100 est au programme du CE2)
+// Par niveau, dans l'ordre d'affichage (au CE1, « × 10 / × 100 » ne propose que × 10 : × 100 est au programme du CE2).
+// Les centaines (ajoutées le 2026-12-06) sont en fin de liste : les boutons d'avant gardent leur place.
 const OPS_CP = [PLUS, MOINS, COMPLEMENTS_10, VERS_DIZAINE, DIZAINES, NEUF_ONZE, PASSAGE, DOUBLES, MOITIES] as const
-const OPS_CE1 = [PLUS, MOINS, FOIS, COMPLEMENTS_10, COMPLEMENTS_100, VERS_DIZAINE, DIZAINES, NEUF_ONZE, PASSAGE, DOUBLES, MOITIES, FOIS_10_100] as const
-const OPS_CM = [PLUS, MOINS, FOIS, DIVISION, COMPLEMENTS_10, COMPLEMENTS_100, VERS_DIZAINE, DIZAINES, NEUF_ONZE, PASSAGE, DOUBLES, MOITIES, FOIS_10_100] as const
+const OPS_CE1 = [PLUS, MOINS, FOIS, COMPLEMENTS_10, COMPLEMENTS_100, VERS_DIZAINE, DIZAINES, NEUF_ONZE, PASSAGE, DOUBLES, MOITIES, FOIS_10_100, CENTAINES] as const
+const OPS_CM = [PLUS, MOINS, FOIS, DIVISION, COMPLEMENTS_10, COMPLEMENTS_100, VERS_DIZAINE, DIZAINES, NEUF_ONZE, PASSAGE, DOUBLES, MOITIES, FOIS_10_100, CENTAINES, VERS_CENTAINE] as const
 const PAR_DEFAUT = [PLUS, MOINS] as const
 
 export default definir({
@@ -89,9 +94,11 @@ export default definir({
     { id: 'complements-a-10', slug: 'fiche-complements-a-10', competence: K.complementDizaine, niveau: 'cp', reglages: { ops: [COMPLEMENTS_10], nbFiche: 20 } },
     { id: 'complements-a-100', slug: 'fiche-complements-a-100', competence: K.complementDizaine, niveau: 'ce1', reglages: { ops: [COMPLEMENTS_100], nbFiche: 30 } },
     { id: 'complements-dizaine', slug: 'fiche-complements-dizaine-superieure', competence: K.complementDizaine, niveau: 'ce1', reglages: { ops: [VERS_DIZAINE], nbFiche: 30 } },
+    { id: 'complements-centaine', slug: 'fiche-complements-centaine-superieure', competence: K.complementDizaine, niveau: 'ce2', reglages: { ops: [VERS_CENTAINE], nbFiche: 30 } },
     // dizaines, 9 et 11, × 10 et × 100
     ...fichesPourClasses('cp+', { id: 'dizaines', competence: K.ajouterDizaines, reglages: { ops: [DIZAINES, PASSAGE] } }),
     { id: 'ajouter-retirer-10', slug: 'fiche-ajouter-retirer-10', competence: K.ajouterDizaines, niveau: 'cp', reglages: { ops: [DIZAINES], nbFiche: 30 } },
+    { id: 'ajouter-retirer-100', slug: 'fiche-ajouter-retirer-100', competence: K.ajouterDizaines, niveau: 'ce1', reglages: { ops: [CENTAINES], nbFiche: 30 } },
     ...fichesPourClasses('cp+', { id: 'ajouter-9', competence: K.ajouter9, reglages: { ops: [NEUF_ONZE] } }),
     { id: 'ajouter-retirer-9-11', slug: 'fiche-ajouter-retirer-9-11', competence: K.ajouter9, niveau: 'ce1', reglages: { ops: [NEUF_ONZE], nbFiche: 30 } },
     ...fichesPourClasses('ce1+', { id: 'multiplier-10-100', competence: K.multiplier10100, reglages: { ops: [FOIS_10_100] } }),

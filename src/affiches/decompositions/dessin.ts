@@ -8,6 +8,8 @@ import type { Reglages } from './definition.ts'
 
 const COULEUR_A = '#d9480f'
 const COULEUR_B = '#1d4e9e'
+/** trait des ronds creux (mm) */
+const EPAISSEUR_ANNEAU = 1.4
 
 export const dessin: Rendu<Reglages>['dessin'] = (r, { W, H }, _T, ctx) => {
   // les façons de faire n : « 0 et n » à « n et 0 » ; sans le zéro : de 1 à n − 1
@@ -30,19 +32,21 @@ export const dessin: Rendu<Reglages>['dessin'] = (r, { W, H }, _T, ctx) => {
   const centreRond = (x0: number, j: number): number => x0 + largeurChiffres + 5 + pas * (j + 0.5 + (avecMain && j >= 5 ? 0.5 : 0))
 
   // un nombre dans le rond de son groupe, centré sur la hauteur de ses chiffres (celle des majuscules) et non sur la ligne de texte, qui
-  // le placerait trop bas : chiffres hauts d'environ la moitié du rond, assez étroits pour garder une marge (10 : deux chiffres)
+  // le placerait trop bas. La taille se règle sur l'intérieur de l'anneau (le rond creux a un trait épais) : chiffres hauts d'environ la
+  // moitié de cet intérieur, assez étroits pour garder une marge (10 : deux chiffres) ; le rond plein garde la même taille que son voisin
   const nomPolice = ctx.nomPolice()
   const hauteurChiffre = ctx.mesure.metriques(nomPolice).majuscule
+  const interieur = rondChiffre - 2 * EPAISSEUR_ANNEAU
   const chiffreDansRond = (cx: number, cy: number, n: number, couleur: string): string => {
     const largeur = ctx.mesure.largeur(String(n), nomPolice, true)
-    const taille = Math.min(rondChiffre * 0.55 / hauteurChiffre, rondChiffre * 0.75 / largeur)
+    const taille = Math.min(interieur * 0.52 / hauteurChiffre, interieur * 0.72 / largeur)
     return txt(cx, cy + taille * hauteurChiffre / 2, n, taille, { gras: true, couleur, base: 'alphabetic' })
   }
 
   // un rond : plein (groupe A) ou creux (groupe B), dans la couleur de son groupe
   const rond = (cx: number, cy: number, rayon: number, plein: boolean, couleur: string): string => (plein
     ? `<circle cx="${cx}" cy="${cy}" r="${rayon}" fill="${couleur}"/>`
-    : `<circle cx="${cx}" cy="${cy}" r="${rayon - 0.7}" fill="#fff" stroke="${couleur}" stroke-width="1.4"/>`)
+    : `<circle cx="${cx}" cy="${cy}" r="${rayon - EPAISSEUR_ANNEAU / 2}" fill="#fff" stroke="${couleur}" stroke-width="${EPAISSEUR_ANNEAU}"/>`)
 
   const rangee = (k: number, i: number): string => {
     const colonne = Math.floor(i / parColonne), ligne = i % parColonne

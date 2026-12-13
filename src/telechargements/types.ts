@@ -44,6 +44,8 @@ export interface Image {
   chemin: string
   largeur: number
   hauteur: number
+  /** empreinte du contenu (voir `cheminVersionne`) ; absente dans les index d'avant le 2026-12-12 */
+  version?: string
 }
 
 /** Un PDF dans un format de papier et un sens. `taille` en octets. */
@@ -53,7 +55,16 @@ export interface FichierPdf {
   orientation: Orientation
   taille: number
   nbPages: number
+  /** empreinte du contenu (voir `cheminVersionne`) */
+  version?: string
 }
+
+/**
+ * Le chemin d'un fichier des fiches suivi de sa version (`<slug>/fiche-1-a4.pdf?v=3f2a9c01e4`) : les navigateurs gardent un aperçu ou un
+ * PDF un jour (`Cache-Control` du serveur) ; une fiche refaite change d'adresse, et on voit tout de suite la nouvelle.
+ */
+export const cheminVersionne = (fichier: { chemin: string, version?: string }): string =>
+  (fichier.version ? `${fichier.chemin}?v=${fichier.version}` : fichier.chemin)
 
 /** Le lien « Personnaliser » : une route de l'app (hash router) et sa requête, sans le `#` ni le `?`. */
 export interface LienPersonnaliser {

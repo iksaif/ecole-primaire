@@ -1,6 +1,6 @@
 // Types internes du build des fiches : ce qui passe d'un module à l'autre (registres → rendu → assemblage → écriture).
 // Le schéma publié (ce qui est écrit dans les JSON) est dans src/telechargements/types.ts.
-import type { Entree, Format, Orientation, Texte, Variante } from '../../../src/telechargements/types.ts'
+import type { Entree, Format, Image, Orientation, Texte, Variante } from '../../../src/telechargements/types.ts'
 
 /** Ce que l'entrée sait avant tout rendu : tout sauf les fichiers, les tailles et les liens entre entrées. */
 export type MetaFiche = Pick<Entree,
@@ -44,5 +44,5 @@ export interface FicheRendue {
   source: FicheSource
   variantes: Variante[]
   fichiers: FichierRendu[]
-  miniature: { chemin: string, largeur: number, hauteur: number }
+  miniature: Image
 }

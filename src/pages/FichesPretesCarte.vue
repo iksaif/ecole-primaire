@@ -3,7 +3,7 @@
        usage, nombre de pages. La miniature est décorative (le titre la décrit). -->
   <article class="carte" :class="{ compacte }">
     <div class="mini">
-      <img :src="urlFiches(entree.miniature.chemin)" :width="entree.miniature.largeur" :height="entree.miniature.hauteur" alt="" loading="lazy">
+      <img :src="urlFiches(cheminVersionne(entree.miniature))" :width="entree.miniature.largeur" :height="entree.miniature.hauteur" alt="" loading="lazy">
     </div>
     <div class="infos">
       <component :is="`h${niveauTitre}`" class="titre">
@@ -27,6 +27,7 @@ import { useLangue } from '../langues/useLangue.ts'
 import { urlFiches } from '../telechargements/chargement.ts'
 import { langueDuTexte, texteDe } from '../telechargements/recherche.ts'
 import type { Classe, EntreeIndex } from '../telechargements/types.ts'
+import { cheminVersionne } from '../telechargements/types.ts'
 import PastillesClasses from '../ressources/composants/PastillesClasses.vue'
 import FichesPretesLangues from './FichesPretesLangues.vue'
 import PastilleConfiance from '../ressources/composants/PastilleConfiance.vue'

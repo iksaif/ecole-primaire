@@ -4,6 +4,7 @@ import { contenu } from '../../../src/langues/traduire.ts'
 import type { Langue } from '../../../src/langues/registre.ts'
 import { texteDe } from '../../../src/telechargements/recherche.ts'
 import type { Entree, IndexFiches } from '../../../src/telechargements/types.ts'
+import { cheminVersionne } from '../../../src/telechargements/types.ts'
 import type { Site } from '../../../src/sites.ts'
 
 export interface OptionsJsonLd {
@@ -51,7 +52,7 @@ export function jsonLdFiche({ entree, index, langue, site, url, image, fichiers,
     isAccessibleForFree: true,
     dateModified: date,
     encoding: entree.variantes.flatMap(v => v.pdfs.map(p => ({
-      '@type': 'MediaObject', contentUrl: fichiers(p.chemin), encodingFormat: 'application/pdf', contentSize: `${p.taille} B`,
+      '@type': 'MediaObject', contentUrl: fichiers(cheminVersionne(p)), encodingFormat: 'application/pdf', contentSize: `${p.taille} B`,
     }))),
     educationalAlignment: alignements,
     publisher: { '@type': 'Organization', name: site.nom, url: site.url },

@@ -9,7 +9,7 @@
       </button>
     </div>
     <div v-if="feuille.page && feuille.entree" class="feuille">
-      <img :src="urlFiches(feuille.page.chemin)" :width="feuille.page.largeur" :height="feuille.page.hauteur"
+      <img :src="urlFiches(cheminVersionne(feuille.page))" :width="feuille.page.largeur" :height="feuille.page.hauteur"
         :alt="t('feuille.apercuPage', { titre: texteDe(feuille.entree.titre, langueAffichee), n: feuille.iPage + 1, total: feuille.nbPages })">
     </div>
     <div v-if="feuille.nbPages > 1" class="pager">
@@ -25,6 +25,7 @@ import { useId } from 'vue'
 import { useLangue } from '../langues/useLangue.ts'
 import { urlFiches } from '../telechargements/chargement.ts'
 import { texteDe } from '../telechargements/recherche.ts'
+import { cheminVersionne } from '../telechargements/types.ts'
 import type { Feuille } from '../telechargements/useFeuille.ts'
 
 defineProps<{ feuille: Feuille }>()

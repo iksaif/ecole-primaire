@@ -6,6 +6,10 @@
 
 ## Publication et site
 
+- [x] **Aperçus et PDF gardés un jour par les navigateurs** (vu le 2026-12-11 : l'aperçu corrigé des décompositions restait l'ancien ;
+  fait le 2026-12-12) : chaque image et chaque PDF de l'index a une `version` (empreinte des octets d'une image, du HTML imprimé d'un PDF,
+  stable d'un build à l'autre) ; l'app et les pages statiques écrivent `chemin?v=<version>` (`cheminVersionne`). Les pages et les JSON
+  ne sont gardés que 5 min.
 - [ ] **Redirections des anciennes adresses** (décision du 2026-10-07 : pas avant mi-octobre, quand tout est stable). 244 slugs de production
   ont disparu : 225 `-brezhoneg` (156 ont leur `-br`, 64 retombent sur le slug français), `exercices-dictee-cm1-cm2` → `-cm1` / `-cm2`,
   `exercices-quiz-cp-cm2` → `-cp`…`-cm2`, `exercices-orthographe-cp-cm2` → `exercices-orthographe-ce2-homophones`, alphabets et nombres
@@ -110,6 +114,20 @@
        feuille changerait les 26 fiches publiées. À décider.
   5. Pas pour l'instant (2026-12-06) : régions et capitales (CM2, carte sous licence ouverte, 18 régions), frise Capétiens-Valois (CE2),
      ville et village (CE1).
+- [ ] **Assemblages (maternelle) : le corrigé ne fait que répéter le modèle** (remarque du 2026-12-13) : en MS et GS le modèle est déjà en
+  couleurs sur la fiche, le corrigé le redonne en petit avec la liste des pièces ; en PS la silhouette montre déjà les traits entre les
+  pièces. Pistes : pas de corrigé pour cet exercice, ou en GS un modèle en ombre (sans les traits intérieurs) dont le corrigé montre le
+  découpage.
+- [ ] **Fiches toutes prêtes d'après ce qui s'imprime** (journal du 2026-12-08 au 12, réglages imprimés tels quels) :
+  - [x] conjugaison CE1 : le tableau imprimé 7 fois, ce sont les réglages par défaut du CE1 : la fiche existait déjà
+    (`exercices-conjugaison-ce1`), mais sous le titre « Conjugaison », le même du CP au CM2. Fait le 2026-12-12 : les bilans portent la
+    classe (« Conjugaison CE1 »), le titre de secours d'une fiche par compétence aussi, les fiches de conjugaison ont un titre par temps
+    (« Conjugaison CE1 : le présent ») et les textes de fiche peuvent citer `{niveau}` (monnaie, numération, suites) ;
+  - [ ] titres encore en double (2026-12-12 : 14 par site) : deux fiches d'une même classe sur la même compétence, sans titre propre
+    (géométrie figures / propriétés CE1 et CE2, tracer à la règle compléter / reproduire / construire CP à CE2, orthographe CE2, vocabulaire
+    CE1, grammaire phrase et mots CE1) : leur écrire `fiche.<id>.titre|court|description` ;
+  - [ ] écriture : une lettre seule en script minuscule (la lettre u imprimée plusieurs fois sur mesure ; les fiches `fiche-ecriture-lettre-*`
+    publiées mêlent les quatre écritures) : une variante par lettre en script, ou une seule écriture par fiche ?
 
 ## Exercices et programme
 

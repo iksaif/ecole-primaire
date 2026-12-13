@@ -8,7 +8,7 @@ import type { Langue } from '../../../src/langues/registre.ts'
 import { texteClasses } from '../../../src/data/classes.ts'
 import { langueDuTexte, texteDe } from '../../../src/telechargements/recherche.ts'
 import type { Entree } from '../../../src/telechargements/types.ts'
-import { DOSSIER_FICHES } from '../../../src/telechargements/types.ts'
+import { DOSSIER_FICHES, cheminVersionne } from '../../../src/telechargements/types.ts'
 import { absolue, adresseFiche, alternativesDe, langueDePage, siteDeReference } from './adresses.ts'
 import { echapper, jsonSur, meta, propriete } from './html.ts'
 import { jsonLdFiche } from './jsonld.ts'
@@ -26,7 +26,7 @@ const kilo = (octets: number): number => Math.max(1, Math.round(octets / 1024))
 function tete(ctx: ContexteStatique, e: Entree, langue: Langue, canonique: string, titre: string, description: string): string {
   const { t } = contenu(langue)
   const site = ctx.site
-  const image = `${site.url}${DOSSIER_FICHES}/${e.miniature.chemin}`
+  const image = `${site.url}${DOSSIER_FICHES}/${cheminVersionne(e.miniature)}`
   const alternates = alternativesDe(e.slug, ctx.index.entrees, site).map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${echapper(a.href)}">`)
   const ld = jsonLdFiche({ entree: e, index: ctx.index, langue, site, url: canonique, image, fichiers: c => `${site.url}${DOSSIER_FICHES}/${c}`, date: ctx.date })
   return [
@@ -59,13 +59,13 @@ function corps(ctx: ContexteStatique, e: Entree, langue: Langue, titre: string):
       <li><a href="${echapper(`${base}telechargements/`)}">${echapper(t('statique.fichesAImprimer'))}</a></li>
       <li aria-current="page">${echapper(titre)}</li></ol></nav>`
   const apercus = premiere.pages.map((p, k) =>
-    `<img src="${echapper(fiches(p.chemin))}" width="${p.largeur}" height="${p.hauteur}" alt="${echapper(t('statique.apercuPage', { n: k + 1, titre }))}"${k ? ' loading="lazy"' : ''}>`).join('\n      ')
+    `<img src="${echapper(fiches(cheminVersionne(p)))}" width="${p.largeur}" height="${p.hauteur}" alt="${echapper(t('statique.apercuPage', { n: k + 1, titre }))}"${k ? ' loading="lazy"' : ''}>`).join('\n      ')
   const pdfs = e.variantes.flatMap(v => v.pdfs.map(p => {
     const nom = v.titre ? texteDe(v.titre, langue) : titre
     // le sens n'est dit que s'il y a le choix (sinon « A4 » suffit)
     const sens = new Set(v.pdfs.map(x => x.orientation)).size > 1 ? `, ${t(`statique.${p.orientation}`)}` : ''
     const detail = t('statique.pdfDetail', { titre: nom, format: `${p.format}${sens}`, taille: t('statique.taille', { n: kilo(p.taille) }) })
-    return `<li><a href="${echapper(fiches(p.chemin))}">${echapper(t('statique.pdf'))} : ${echapper(detail)}</a> (${echapper(t('statique.pages', { n: p.nbPages }))})</li>`
+    return `<li><a href="${echapper(fiches(cheminVersionne(p)))}">${echapper(t('statique.pdf'))} : ${echapper(detail)}</a> (${echapper(t('statique.pages', { n: p.nbPages }))})</li>`
   })).join('\n      ')
   const competences = e.competences.map(c =>
     `<li lang="fr"><a href="${echapper(`${base}competence/${c.id}`)}">${echapper(c.libelle)}</a>${c.source ? ` (<a href="${echapper(c.source.url)}" rel="noopener">${echapper(t('statique.programmeOfficiel'))}</a>)` : ''}</li>`).join('\n      ')

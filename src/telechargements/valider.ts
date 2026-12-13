@@ -24,6 +24,7 @@ function texteValide(t: unknown, ou: string, p: string[]): void {
 function imageValide(i: Image, ou: string, p: string[]): void {
   if (!estObjet(i) || typeof i.chemin !== 'string' || !i.chemin || i.chemin.startsWith('/') || i.chemin.includes('..')) p.push(`${ou} : chemin absent ou non relatif`)
   else if (!(i.largeur > 0) || !(i.hauteur > 0)) p.push(`${ou} : dimensions`)
+  else if (i.version !== undefined && !/^[0-9a-f]+$/.test(i.version)) p.push(`${ou} : version`)
 }
 
 /** Problèmes d'une entrée d'index (liste vide : tout va bien). */

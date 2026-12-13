@@ -67,27 +67,27 @@ export const CONTENU = catalogue({
   fiche: {
     numeration: {
       court: 'Lire, écrire et décomposer les nombres',
-      titre: 'Fiche de numération : lire, écrire et décomposer les nombres',
+      titre: 'Fiche de numération {niveau} : lire, écrire et décomposer les nombres',
       description: 'Décomposer un nombre en centaines, dizaines et unités, le représenter avec des plaques, des barres et des cubes, écrire un nombre en chiffres : fiche de numération gratuite à imprimer, avec corrigé.',
     },
     'en-lettres': {
       court: 'Écrire les nombres en lettres',
-      titre: 'Fiche de numération : écrire les nombres en lettres',
+      titre: 'Fiche de numération {niveau} : écrire les nombres en lettres',
       description: "Choisir la bonne écriture en lettres d'un nombre écrit en chiffres : fiche gratuite à imprimer, avec corrigé.",
     },
     'comparer-ranger': {
       court: 'Comparer et ranger les nombres',
-      titre: 'Fiche de numération : comparer et ranger les nombres',
+      titre: 'Fiche de numération {niveau} : comparer et ranger les nombres',
       description: 'Comparer deux nombres avec <, = ou >, ranger des nombres du plus petit au plus grand : fiche gratuite à imprimer, avec corrigé.',
     },
     suites: {
       court: 'Les suites de nombres',
-      titre: 'Fiche de numération : les suites de nombres',
+      titre: 'Fiche de numération {niveau} : les suites de nombres',
       description: 'Trouver le nombre juste avant ou juste après, ajouter ou retirer 10 ou 100, compléter une suite de nombres : fiche gratuite à imprimer, avec corrigé.',
     },
     droite: {
       court: 'La droite graduée',
-      titre: 'Fiche de numération : lire un nombre sur la droite graduée',
+      titre: 'Fiche de numération {niveau} : lire un nombre sur la droite graduée',
       description: 'Trouver le nombre que montre une flèche sur une droite graduée de 1 en 1, de 10 en 10 ou de 100 en 100 : fiche gratuite à imprimer, avec corrigé.',
     },
   },
@@ -147,27 +147,27 @@ export const CONTENU = catalogue({
     fiche: {
       numeration: {
         court: 'Lenn, skrivañ ha dispenn an niveroù', // br: à relire
-        titre: 'Fichenn niveriñ : lenn, skrivañ ha dispenn an niveroù', // br: à relire
+        titre: 'Fichenn niveriñ {niveau} : lenn, skrivañ ha dispenn an niveroù', // br: à relire
         description: 'Dispenn un niver e kantadoù, degadoù hag unanennoù, skeudenniñ anezhañ gant plakennoù, barrennoù ha kubioù, skrivañ anezhañ e sifroù : fichenn niveriñ digoust da voullañ, gant ar reizhadenn.', // br: à relire
       },
       'en-lettres': {
         court: 'Skrivañ an niveroù e lizherennoù', // br: à relire
-        titre: 'Fichenn niveriñ : skrivañ an niveroù e lizherennoù', // br: à relire
+        titre: 'Fichenn niveriñ {niveau} : skrivañ an niveroù e lizherennoù', // br: à relire
         description: "Dibab ar mod mat da skrivañ e lizherennoù un niver skrivet e sifroù : fichenn digoust da voullañ, gant ar reizhadenn.", // br: à relire
       },
       'comparer-ranger': {
         court: 'Keñveriañ ha renkañ an niveroù', // br: à relire
-        titre: 'Fichenn niveriñ : keñveriañ ha renkañ an niveroù', // br: à relire
+        titre: 'Fichenn niveriñ {niveau} : keñveriañ ha renkañ an niveroù', // br: à relire
         description: "Keñveriañ div niver gant <, = pe >, renkañ niveroù eus ar bihanañ d'ar brasañ : fichenn digoust da voullañ, gant ar reizhadenn.", // br: à relire
       },
       suites: {
         court: 'Heuliadoù an niveroù', // br: à relire
-        titre: 'Fichenn niveriñ : heuliadoù an niveroù', // br: à relire
+        titre: 'Fichenn niveriñ {niveau} : heuliadoù an niveroù', // br: à relire
         description: "Kavout an niver diouzhtu a-raok pe war-lerc'h, ouzhpennañ pe dennañ 10 pe 100, klokaat un heuliad niveroù : fichenn digoust da voullañ, gant ar reizhadenn.", // br: à relire
       },
       droite: {
         court: 'Al linenn dereziet', // br: à relire
-        titre: 'Fichenn niveriñ : lenn un niver war al linenn dereziet', // br: à relire
+        titre: 'Fichenn niveriñ {niveau} : lenn un niver war al linenn dereziet', // br: à relire
         description: 'Kavout an niver a ziskouez ur bir war ur linenn dereziet : fichenn digoust da voullañ, gant ar reizhadenn.', // br: à relire
       },
     },

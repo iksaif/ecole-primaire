@@ -83,9 +83,26 @@ export const graineDe = (s: string): number => [...s].reduce((h, c) => (Math.imu
 const suffixeLangue = (langue: string): string => (langue === 'fr' ? '' : `-${langue}`)
 
 /** Un texte dans les langues d'interface, d'après un catalogue ; le français seul quand les autres langues n'ont pas de version. */
-function texteMulti(textes: TextesAffiche | ModuleExercice['textes'], cle: string, repli: string): Texte {
+/**
+ * Le titre de la page bilan d'une classe : le nom de l'exercice et la classe (« Conjugaison CE1 »). Sans
+ * la classe, les bilans d'un exercice portaient tous le même titre d'une classe à l'autre.
+ */
+function titreDeBilan(titre: Texte, niveau: Classe): Texte {
+  const res: Texte = { fr: `${titre.fr} ${niveau.toUpperCase()}` }
+  for (const [langue, valeur] of Object.entries(titre)) if (langue !== 'fr' && valeur) res[langue] = `${valeur} ${niveau.toUpperCase()}`
+  return res
+}
+
+/** Un texte du catalogue dans chaque langue (repli en français) ; `params` : ce que le texte peut citer (`{niveau}` : « CE1 »). */
+/** Le titre d'une fiche par compétence sans titre propre : l'exercice, sa ou ses classes, la compétence (« Conjugaison CE1 — … »). */
+function titreDeSecours(exercice: string, fiche: FicheExercice, niveau: Classe, competence: string): string {
+  const classes = (fiche.classes ?? [niveau]).map(c => c.toUpperCase()).join(' · ')
+  return `${exercice} ${classes} — ${competence}`
+}
+
+function texteMulti(textes: TextesAffiche | ModuleExercice['textes'], cle: string, repli: string, params?: Record<string, string>): Texte {
   const lu = (l: string): string | null => {
-    const v = traducteurExercice(textes, l)(cle)
+    const v = traducteurExercice(textes, l)(cle, params)
     return v === cle ? null : v
   }
   const fr = lu('fr') ?? repli
@@ -193,7 +210,9 @@ function fichesExercice(module: ModuleExercice, publiees: readonly string[]): Fi
         const competences = competencesVisees(ids)
         const libelles = competences.map(k => k.libelle).join(' ; ')
         // une fiche peut avoir ses propres textes dans le catalogue de l'exercice (`fiche.<id>.titre|court|description`) ; sinon, d'après sa compétence
-        const description = texteMulti(module.textes, f ? `fiche.${f.id}.description` : 'description', libelles)
+        // `{niveau}` dans ces textes : la classe de la fiche (« CE1 »), pour une même fiche publiée dans plusieurs classes
+        const params = { niveau: niveau.toUpperCase() }
+        const description = texteMulti(module.textes, f ? `fiche.${f.id}.description` : 'description', libelles, params)
         const documents: DocumentSource[] = Array.from({ length: nb }, (_, k) => {
           const graine = graineDe(slug) + k + 1
           return {
@@ -204,8 +223,8 @@ function fichesExercice(module: ModuleExercice, publiees: readonly string[]): Fi
         res.push({
           meta: {
             slug,
-            titre: f ? texteMulti(module.textes, `fiche.${f.id}.titre`, `${titre.fr} — ${competences[0]?.libelle ?? f.id}`) : titre,
-            titreCourt: f ? texteMulti(module.textes, `fiche.${f.id}.court`, competences[0]?.libelle ?? f.id) : titre,
+            titre: f ? texteMulti(module.textes, `fiche.${f.id}.titre`, titreDeSecours(titre.fr, f, niveau, competences[0]?.libelle ?? f.id), params) : titreDeBilan(titre, niveau),
+            titreCourt: f ? texteMulti(module.textes, `fiche.${f.id}.court`, competences[0]?.libelle ?? f.id, params) : titre,
             description, descriptionLongue: description,
             niveaux: [...(f?.classes ?? [niveau])], domaine: def.domaine, genre: 'exercice', langues: [langue], famille: def.id,
             confiance: confianceFiche([langue], 'exercice', def.id, slug),

@@ -64,17 +64,17 @@ export const CONTENU = catalogue({
   fiche: {
     compter: {
       court: 'Compter et faire une somme',
-      titre: 'Fiche de monnaie : compter et faire une somme en euros',
+      titre: 'Fiche de monnaie {niveau} : compter et faire une somme en euros',
       description: "Compter l'argent, entourer les pièces et les billets pour payer, payer avec le moins de pièces possible et comparer deux porte-monnaie : fiche de monnaie gratuite à imprimer, avec corrigé.",
     },
     rendre: {
       court: 'Rendre la monnaie',
-      titre: 'Fiche de monnaie : rendre la monnaie en euros',
+      titre: 'Fiche de monnaie {niveau} : rendre la monnaie en euros',
       description: "Calculer la monnaie à rendre quand on paye avec un billet : fiche de problèmes de monnaie gratuite à imprimer, avec corrigé.",
     },
     centimes: {
       court: 'Les euros et les centimes',
-      titre: 'Fiche de monnaie : les euros et les centimes (1 € = 100 c)',
+      titre: 'Fiche de monnaie {niveau} : les euros et les centimes (1 € = 100 c)',
       description: "Compter des sommes en euros et centimes, écrire 3,50 € et passer des centimes aux euros : fiche de monnaie gratuite à imprimer, avec corrigé.",
     },
   },
@@ -128,17 +128,17 @@ export const CONTENU = catalogue({
     fiche: {
       compter: {
         court: 'Kontañ ha ober ur sammad', // br: à relire
-        titre: 'Fichenn moneiz : kontañ ha ober ur sammad en euroioù', // br: à relire
+        titre: 'Fichenn moneiz {niveau} : kontañ ha ober ur sammad en euroioù', // br: à relire
         description: "Kontañ an arc'hant, kelc'hia ar pezhioù moneiz hag ar bilhedoù evit paeañ, paeañ gant an nebeutañ a bezhioù ha keñveriañ daou yalc'h : fichenn voneiz digoust da voullañ, gant ar reizhadenn.", // br: à relire
       },
       rendre: {
         court: 'Distreiñ ar moneiz', // br: à relire
-        titre: 'Fichenn moneiz : distreiñ ar moneiz en euroioù', // br: à relire
+        titre: 'Fichenn moneiz {niveau} : distreiñ ar moneiz en euroioù', // br: à relire
         description: "Jediñ ar moneiz da zistreiñ pa baeer gant ur bilhed : fichenn start-kudennoù moneiz digoust da voullañ, gant ar reizhadenn.", // br: à relire
       },
       centimes: {
         court: 'An euroioù hag ar santimoù', // br: à relire
-        titre: 'Fichenn moneiz : an euroioù hag ar santimoù (1 € = 100 c)', // br: à relire
+        titre: 'Fichenn moneiz {niveau} : an euroioù hag ar santimoù (1 € = 100 c)', // br: à relire
         description: "Kontañ sammadoù en euroioù ha santimoù, skrivañ 3,50 € ha tremen eus ar santimoù d'an euroioù : fichenn voneiz digoust da voullañ, gant ar reizhadenn.", // br: à relire
       },
     },

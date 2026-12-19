@@ -114,10 +114,9 @@
        feuille changerait les 26 fiches publiées. À décider.
   5. Pas pour l'instant (2026-12-06) : régions et capitales (CM2, carte sous licence ouverte, 18 régions), frise Capétiens-Valois (CE2),
      ville et village (CE1).
-- [ ] **Assemblages (maternelle) : le corrigé ne fait que répéter le modèle** (remarque du 2026-12-13) : en MS et GS le modèle est déjà en
-  couleurs sur la fiche, le corrigé le redonne en petit avec la liste des pièces ; en PS la silhouette montre déjà les traits entre les
-  pièces. Pistes : pas de corrigé pour cet exercice, ou en GS un modèle en ombre (sans les traits intérieurs) dont le corrigé montre le
-  découpage.
+- [x] **Assemblages (maternelle) : le corrigé ne fait que répéter le modèle** (remarque du 2026-12-13 ; fait le même jour) : réglage
+  « Le modèle » en MS et GS, en couleurs (à refaire dans le cadre) ou en ombre (le contour seul, on y pose les formes ; défaut en GS) ;
+  seule l'ombre a un corrigé, qui en montre le découpage. Plus de corrigé en PS ni pour le modèle en couleurs.
 - [ ] **Fiches toutes prêtes d'après ce qui s'imprime** (journal du 2026-12-08 au 12, réglages imprimés tels quels) :
   - [x] conjugaison CE1 : le tableau imprimé 7 fois, ce sont les réglages par défaut du CE1 : la fiche existait déjà
     (`exercices-conjugaison-ce1`), mais sous le titre « Conjugaison », le même du CP au CM2. Fait le 2026-12-12 : les bilans portent la

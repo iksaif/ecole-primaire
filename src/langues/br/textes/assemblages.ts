@@ -8,4 +8,7 @@ export default {
   description: "Follenn da droc'hañ : lakaat pe adkrouiñ ur strollad stummoù", // br: à relire
   intro: "Troc'hañ a reer karrezioù, skouergornegoù ha tric'hornioù, goude lakaat anezho war ur skouer (derez bihan) pe adkrouiñ ar skouer er framm (derez krenn ha bras).", // br: à relire
   nbModeles: 'Pet skouer ?', // br: à relire
+  modele: 'Ar skouer', // br: à relire
+  modele_couleur: 'E liv, da adober', // br: à relire
+  modele_ombre: 'E skeud, da leuniañ', // br: à relire
 } satisfies Traductions<typeof fr>

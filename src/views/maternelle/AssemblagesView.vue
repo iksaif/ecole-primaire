@@ -6,6 +6,8 @@
     <CadreExercice fiche-seule :mode="mode" :fiche="fiche" :config="config" pictogrammes images @regenerer="nouvelle">
       <ChoixReglage :definition="DEFINITION" cle="niveau" v-model="config.niveau" :titre="t('communs.niveau')" :libelle="n => n.toUpperCase()" :icone="iconeNiveau" />
       <ChoixReglage :definition="DEFINITION" :niveau="config.niveau" cle="nbFiche" v-model="config.nbFiche" :titre="t('assemblages.nbModeles')" />
+      <ChoixReglage v-if="config.niveau !== 'ps'" :definition="DEFINITION" :niveau="config.niveau" cle="modele" v-model="config.modele"
+        :titre="t('assemblages.modele')" :libelle="m => t(`assemblages.modele_${m}`)" />
     </CadreExercice>
   </div>
 </template>

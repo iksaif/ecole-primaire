@@ -6,4 +6,7 @@ export default {
   description: 'Fiche à découper : poser ou reproduire un assemblage de formes',
   intro: "On découpe des carrés, des rectangles et des triangles, puis on les pose sur un modèle (petite section) ou on refait le modèle dans le cadre (moyenne et grande sections).",
   nbModeles: 'Combien de modèles ?',
+  modele: 'Le modèle',
+  modele_couleur: 'En couleurs, à refaire',
+  modele_ombre: 'En ombre, à remplir',
 } as const

@@ -9,6 +9,9 @@ export const CONTENU = catalogue({
   aDecouper: 'Les formes à découper',
   modelesPs: 'Les modèles : pose les formes dessus',
   modelesMsGs: 'Les modèles : fais pareil dans le cadre',
+  consigneOmbre: 'Découpe les formes. Trouve comment les poser sur chaque ombre, puis colle-les.',
+  modelesOmbre: 'Les ombres : pose les formes dessus, sans dépasser',
+  uneSolution: 'une solution',
   forme: {
     carre: { one: '{n} carré', other: '{n} carrés' },
     rectangle: { one: '{n} rectangle', other: '{n} rectangles' },
@@ -22,6 +25,9 @@ export const CONTENU = catalogue({
     aDecouper: "Ar stummoù da droc'hañ", // br: à relire
     modelesPs: 'Ar skouerioù : laka ar stummoù warno', // br: à relire
     modelesMsGs: 'Ar skouerioù : great evel-se er framm', // br: à relire
+    consigneOmbre: "Troc'h ar stummoù. Kav penaos lakaat anezho war pep skeud, goude pegañ anezho.", // br: à relire
+    modelesOmbre: 'Ar skeudoù : laka ar stummoù warno, hep mont dreist', // br: à relire
+    uneSolution: 'un diskoulm', // br: à relire
     forme: {
       carre: { other: '{n} karrez' }, // br: à relire
       rectangle: { other: '{n} skouergorneg' }, // br: à relire

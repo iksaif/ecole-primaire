@@ -88,15 +88,30 @@ const TRAIT = 3
 
 const pointsDe = (s: [number, number][], dx: number, dy: number): string => s.map(([x, y]) => `${(x - dx) * U + TRAIT},${(y - dy) * U + TRAIT}`).join(' ')
 
-/** Le dessin d'un modèle : en couleurs, ou en silhouette grise (PS : on pose les formes dessus). `cote` : la case en cm. */
-export function svgModele(pieces: readonly Piece[], cote: number, rendu: 'couleur' | 'silhouette'): string {
+/**
+ * Le dessin d'un modèle, `cote` : la case en cm. En couleurs ; en silhouette grise qui garde les traits entre les pièces (PS : on pose
+ * les formes dessus) ; ou en ombre, le contour seul (GS : on cherche où va chaque pièce).
+ */
+export function svgModele(pieces: readonly Piece[], cote: number, rendu: 'couleur' | 'silhouette' | 'ombre'): string {
   const b = boiteDe(pieces)
+  if (rendu === 'ombre') return enveloppe(ombre(pieces, b.x, b.y), b.l, b.h, cote)
   const formes = pieces.map(p => {
     const remplissage = rendu === 'couleur' ? COULEURS[p.forme] : '#eceff1'
     const trait = rendu === 'couleur' ? '#333' : '#78909c'
     return `<polygon points="${pointsDe(sommets(p), b.x, b.y)}" fill="${remplissage}" stroke="${trait}" stroke-width="${TRAIT}" stroke-linejoin="round"/>`
   }).join('')
   return enveloppe(formes, b.l, b.h, cote)
+}
+
+/**
+ * L'ombre : toutes les pièces d'un même gris, sans les traits entre elles. Chaque pièce est d'abord tracée avec un trait double, puis
+ * toutes sont remplies par-dessus : les traits intérieurs disparaissent sous le remplissage, il ne reste que le contour.
+ */
+function ombre(pieces: readonly Piece[], dx: number, dy: number): string {
+  const contours = pieces.map(p => `<polygon points="${pointsDe(sommets(p), dx, dy)}" fill="none" stroke="#546e7a" stroke-width="${2 * TRAIT}" stroke-linejoin="round"/>`)
+  // un fin trait du même gris sous chaque remplissage bouche les jours entre deux pièces voisines
+  const remplissages = pieces.map(p => `<polygon points="${pointsDe(sommets(p), dx, dy)}" fill="#b0bec5" stroke="#b0bec5" stroke-width="1"/>`)
+  return contours.join('') + remplissages.join('')
 }
 
 /** Un cadre en pointillés de la taille du modèle : l'enfant y reproduit le modèle avec ses formes. */

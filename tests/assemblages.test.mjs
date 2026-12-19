@@ -75,7 +75,10 @@ for (const [classe, modeles] of Object.entries(MODELES)) {
   const jeu = jeuDePieces(tirage.modeles)
   const decoupees = (html.split('<h2 class="partie">')[1] ?? '').split('<h2 class="partie">')[0]
   verifier((decoupees.match(/<svg/g) ?? []).length === jeu.carre + jeu.rectangle + jeu.triangle, `${classe} : la page des formes a toutes les pièces des modèles`)
-  verifier(html.includes('section class="corrige"'), `${classe} : le corrigé est présent`)
+  // un corrigé seulement pour l'ombre (défaut de la GS) : un modèle qui montre ses pièces est sa propre réponse
+  const ombre = reglages.modele === 'ombre'
+  verifier(html.includes('section class="corrige"') === ombre && DEFINITION.corrige(reglages) === ombre,
+    `${classe} : ${ombre ? 'un corrigé (le découpage de l’ombre)' : 'pas de corrigé (le modèle montre ses pièces)'}, et le cadre le sait`)
   verifier(tirage.modeles.length === Math.min(reglages.nbFiche, modeles.length), `${classe} : ${tirage.modeles.length} modèle(s) sur la fiche`)
   const memes = questionsFiche({ niveau: classe, reglages, rng: creerRng(3) }).modeles.map(m => m.id).join() === tirage.modeles.map(m => m.id).join()
   verifier(memes, `${classe} : même graine, mêmes modèles`)
